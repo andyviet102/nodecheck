@@ -1,0 +1,37 @@
+const express = require('express');
+const axios = require('axios');
+const app = express();
+const path = require('path');
+
+app.set('view engine', 'ejs');
+app.use(express.urlencoded({ extended: true }));
+
+// URL của con Golang trên Railway (Thay bằng URL thật của ông)
+const BE_URL = "https://quick-hosted-golang-production.up.railway.app";
+
+// Trang chủ: Hiển thị form và danh sách key
+app.get('/', async (req, res) => {
+    try {
+        // Ví dụ: Đọc thử một key tên là 'devops' để hiển thị
+        const response = await axios.get(`${BE_URL}/get/devops`);
+        res.render('index', { data: response.data, error: null });
+    } catch (err) {
+        res.render('index', { data: null, error: "Chưa có data hoặc BE lỗi" });
+    }
+});
+
+// Xử lý submit form để add key
+app.post('/add', async (req, res) => {
+    const { key, value } = req.body;
+    try {
+        await axios.post(`${BE_URL}/set`, { key, value });
+        res.redirect('/');
+    } catch (err) {
+        res.send("Lỗi khi gọi sang Golang BE");
+    }
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`FE đang chạy ở port ${PORT}`);
+});

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DevOps Project - Việt</title>
+</head>
+<body>
+    <h1>Quản lý Redis qua Golang BE</h1>
+    
+    <form action="/add" method="POST">
+        <input type="text" name="key" placeholder="Key" required>
+        <input type="text" name="value" placeholder="Value" required>
+        <button type="submit">Add Key</button>
+    </form>
+
+    <hr>
+    <h3>Data hiện tại (Key: devops):</h3>
+    <% if (data) { %>
+        <p><b>Value:</b> <%= data.value %></p>
+    <% } else { %>
+        <p><%= error %></p>
+    <% } %>
+</body>
+</html>
